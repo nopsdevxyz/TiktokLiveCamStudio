@@ -8,6 +8,8 @@
 
     <application
         android:allowAudioPlaybackCapture="true"
+                android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
         android:label="Kamera Live"
         android:theme="@style/Theme.KameraLive">
         <activity
