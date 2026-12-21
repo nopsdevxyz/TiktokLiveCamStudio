@@ -144,7 +144,11 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                WindowCompat.setDecorFitsSystemWindows(window, false)
+        val wlp = window.attributes
+        wlp.layoutInDisplayCutoutMode =
+            WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+        window.attributes = wlp
 
         val controller = WindowCompat.getInsetsController(window, window.decorView)
         controller.hide(WindowInsetsCompat.Type.systemBars())
@@ -351,7 +355,7 @@ class MainActivity : AppCompatActivity() {
             box.background = rounded(Color.argb(36, 255, 255, 255), 14f)
             box.setPadding(dp(2), dp(2), dp(2), dp(2))
             indicator.background = rounded(Color.argb(87, 255, 255, 255), 12f)
-            box.addView(indicator, FrameLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT))
+                        box.addView(indicator, FrameLayout.LayoutParams(0, 0))
             row.orientation = LinearLayout.HORIZONTAL
             box.addView(
                 row,
@@ -390,8 +394,9 @@ class MainActivity : AppCompatActivity() {
             val tab = tabs.getOrNull(current) ?: return
             if (tab.width == 0) return
             val lp = indicator.layoutParams
-            if (lp.width != tab.width) {
+                        if (lp.width != tab.width || lp.height != tab.height) {
                 lp.width = tab.width
+                lp.height = tab.height
                 indicator.layoutParams = lp
             }
             val x = tab.left.toFloat()
